@@ -6,6 +6,7 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.TemporalAdjusters;
+import java.util.Locale;
 
 /**
  * Business-day ranges in Asia/Colombo (the JVM default time zone).
@@ -60,12 +61,12 @@ public final class DateRangeUtils {
     }
 
     public static String label(Period period, Range range) {
-        DateTimeFormatter day = DateTimeFormatter.ofPattern("d MMM yyyy");
+        DateTimeFormatter day = DateTimeFormatter.ofPattern("d MMM yyyy", Locale.ENGLISH);
         return switch (period) {
-            case DAILY -> range.firstDay().format(DateTimeFormatter.ofPattern("EEEE, d MMM yyyy"));
-            case WEEKLY -> range.firstDay().format(DateTimeFormatter.ofPattern("d MMM")) + " – "
+            case DAILY -> range.firstDay().format(DateTimeFormatter.ofPattern("EEEE, d MMM yyyy", Locale.ENGLISH));
+            case WEEKLY -> range.firstDay().format(DateTimeFormatter.ofPattern("d MMM", Locale.ENGLISH)) + " – "
                     + range.lastDay().format(day);
-            case MONTHLY -> range.firstDay().format(DateTimeFormatter.ofPattern("MMMM yyyy"));
+            case MONTHLY -> range.firstDay().format(DateTimeFormatter.ofPattern("MMMM yyyy", Locale.ENGLISH));
         };
     }
 }
